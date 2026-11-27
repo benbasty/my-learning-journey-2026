@@ -145,19 +145,72 @@
 # total_revenue_tenth_percentage = zumba_session_revenue * (10 / 100)
 # print(f"Revenue: {zumba_session_revenue}, Remaining amount: {zumba_session_profit}")
 
+# age = int(input("Enter your age: "))
+# print(f"In 10 years you will be {age + 10} years old")
+# number = int(input("Enter a number: "))
+# number_percentage = float(number * (15 / 100))
+# print(f"15% of the number {number} is {number_percentage}")
 
+score = 75
+print(score >= 60)
 
+age = 20
+if (age >= 18):
+    print("Eligible")
+else:
+    print("Not Eligible")
 
+temperature = 35
+if (temperature > 30):
+    print("Hot")
 
+balance = 100
+if (balance >= 50):
+    print("Sufficient Balance")
+else:
+    print("Insufficient Balance")
 
+score = 85
+if (score >= 90):
+    print("Excellent")
+elif (score >= 75):
+    print("Good")
+elif (score >= 60):
+    print("Average")
+else:
+    print("Needs improvement")
 
+participants = 8
+if (participants < 10):
+    print("Low attendance")
+elif (participants == 10 and participants <= 19):
+    print("Normal attendance")
+else:
+    print("High attendance")
 
+# A participant is eligible if they are registered AND have paid.
+# Create two Boolean variables and test the condition.
 
+registered = True
+paid = True
+if(registered and paid):
+    print("Eligible")
 
+availableTuesday = True
+availableThursday = False
+if (availableTuesday or availableThursday):
+    print("Can attend")
 
-age = int(input("Enter your age: "))
-print(f"In 10 years you will be {age + 10} years old")
-number = int(input("Enter a number: "))
-number_percentage = float(number * (15 / 100))
-print(f"15% of the number {number} is {number_percentage}")
+isFull = False
+if not isFull:
+    print("Spaces are Available")
+
+if (age >= 18):
+    print('Eligible')
+
+age = 25
+print(age + 5)
+
+if score > 60:
+    print()
 
