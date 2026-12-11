@@ -33,7 +33,6 @@ def normalize_text(text):
 
 def tokenize_text(normalized_text):
     """Split normalized text into words."""
-    # normalized_text = normalize_text(normalized_text)
     return normalized_text.split()
 
 
@@ -100,7 +99,7 @@ def validate_distribution(probabilities):
     for key, value in probabilities.items():
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             return False
-        if value < 0 and value > 1:
+        if value < 0 or value > 1:
             return False
         total += value
     return math.isclose(total, 1.0)
@@ -147,3 +146,11 @@ def analyze_document(raw_text):
         "word_probabilities": probabilities,
         "most_frequent_words": find_most_frequent_words(frequencies),
     }
+
+# print(normalize_text("HELLO World!"))
+# print(normalize_text("move,connect"))
+# print(normalize_text("AI-powered"))
+# print(normalize_text("Don't stop!"))
+# print(normalize_text("3.14"))
+# print(normalize_text("Move\t\nLive"))
+# print(normalize_text("健身，舞蹈"))
