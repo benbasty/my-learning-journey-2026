@@ -16,3 +16,6 @@ def find_modes(numbers):
         if frequencies[value] == highest_frequency_value:
             modes.append(value)
     return modes
+
+print(count_frequency(numbers))
+print(find_modes(numbers))
