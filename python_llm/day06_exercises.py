@@ -34,21 +34,24 @@ print(normalize_whitespace("  Move \n Connect\tLive  "))
 def count_character_types(text):
     if not isinstance(text, str):
         raise TypeError("Input must be a string")
+
     counts = {
         "letters": 0,
         "digits": 0,
         "whitespace": 0,
-        "other": 0
+        "other": 0,
     }
+
     for char in text:
         if char.isalpha():
             counts["letters"] += 1
         elif char.isdigit():
-            counts["digits"] +=1
+            counts["digits"] += 1
         elif char.isspace():
-            counts["whitespace"] +1
+            counts["whitespace"] += 1
         else:
-            counts["other"] +=1
+            counts["other"] += 1
+
     return counts
 
 # Exercise P4: Relative frequency conversion
@@ -86,18 +89,21 @@ print(calculate_relative_frequencies({
 import math
 
 def validate_distribution(probabilities):
+    """Check whether a dictionary is a valid distribution."""
     if not isinstance(probabilities, dict) or not probabilities:
         return False
-
     total = 0.0
-    for key, value in probabilities.items():
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    for value in probabilities.values():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
             return False
-        if value < 0 and value > 1:
+        if value < 0 or value > 1:
+            return False
+        if not math.isfinite(value):
             return False
         total += value
-
     return math.isclose(total, 1.0)
+assert validate_distribution({"a": -0.1, "b": 0.6, "c": 0.5}) is False
+assert validate_distribution({"a": 1.1}) is False
 
 def relative_frequency(part, total):
     if not isinstance(part, int) or isinstance(part, bool):

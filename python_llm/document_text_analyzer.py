@@ -1,6 +1,6 @@
 """Document Text Analyzer V1.0."""
 
-import math, string
+import math
 
 
 def normalize_whitespace(text):
@@ -96,10 +96,12 @@ def validate_distribution(probabilities):
     if not isinstance(probabilities, dict) or not probabilities:
         return False
     total = 0.0
-    for key, value in probabilities.items():
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    for value in probabilities.values():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
             return False
         if value < 0 or value > 1:
+            return False
+        if not math.isfinite(value):
             return False
         total += value
     return math.isclose(total, 1.0)
@@ -154,3 +156,17 @@ def analyze_document(raw_text):
 # print(normalize_text("3.14"))
 # print(normalize_text("Move\t\nLive"))
 # print(normalize_text("健身，舞蹈"))
+# print(validate_distribution({"a": 0.5, "b": 0.5}))
+# print(validate_distribution({"a": 0, "b": 1}))
+# print(validate_distribution({"a": -0.1, "b": 1.1}))
+# print(validate_distribution({"a": -0.1, "b": 0.6, "c": 0.5}))
+# print(validate_distribution({"a": 1.1}))
+# print(validate_distribution({"a": 0.4, "b": 0.4}))
+# print(validate_distribution({"a": True}))
+# print(validate_distribution({"a": "1.0"}))
+# print(validate_distribution({"a": float("nan")}))
+# print(validate_distribution({"a": float("inf")}))
+# print(validate_distribution({"a": 10**1000}))
+# print(validate_distribution({}))
+# print(validate_distribution(None))
+# print(validate_distribution([0.5, 0.5]))
